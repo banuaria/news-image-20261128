@@ -7,10 +7,8 @@
   :root {
     --paper: #f5efe2; --card: #fffaf0; --ink: #15223a; --soft: #4a5468;
     --oce: #0d8a8c; --asi: #c8402f; --eur: #2a5caa; --afr: #c2850c; --ame: #2c7d4d; --mde: #7a3f8e;
-    --cols: 4; --row: 204px; --pic: 96px; --hl: 26px; --sub: 12.5px; --brief: 15px; --bline: 20px;
+    --pic: 86px; --hl: 26px; --sub: 12.5px; --brief: 15px; --bline: 20px;
   }
-  body.v9  { --cols: 3; --row: 205px; --pic: 116px; --hl: 32px; --sub: 14.5px; --brief: 16px; --bline: 23px; }
-  body.v10 { --cols: 4; --row: 214px; --pic: 106px; --hl: 26px; --sub: 13px; --brief: 16px; --bline: 22.5px; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { width: 1024px; height: 1024px; overflow: hidden; }
   body { background: var(--paper); color: var(--ink); display: flex; flex-direction: column;
@@ -36,7 +34,7 @@
   .afr { --c: var(--afr); } .ame { --c: var(--ame); } .mde { --c: var(--mde); }
 
   /* story cards */
-  main { display: grid; grid-template-columns: repeat(var(--cols), 1fr); grid-auto-rows: var(--row); gap: 7px; padding: 7px 9px 0; }
+  main { display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: 220px 194px 194px; gap: 7px; padding: 7px 9px 0; }
   .card { position: relative; background: var(--card); border-radius: 5px; overflow: hidden; display: flex; flex-direction: column;
           box-shadow: 0 0 0 1.5px var(--ink); }
   .card .tag { background: var(--c); color: #fff; font-size: 13px; font-weight: 700; font-stretch: 85%; letter-spacing: 1.2px;
@@ -53,14 +51,19 @@
   .card p { font-family: Georgia, serif; font-size: var(--sub); line-height: 1.18; color: var(--soft); padding: 3px 8px 0; }
   body.v9 .card p { display: none; }
 
-  body.v9 .x10, body.v9 .x11, body.v9 .x12, body.v10 .x11, body.v10 .x12 { display: none; }
-  body.v10 .hero { grid-column: span 2; }
-  body.v10 .hero { display: grid; grid-template-columns: 290px 1fr; grid-template-rows: auto 118px 1fr; }
-  body.v10 .hero .tag { grid-column: 1 / 3; }
-  body.v10 .hero svg { height: 118px; border-right: 1.5px solid var(--ink); }
-  body.v10 .hero h2 { font-size: 36px; padding-top: 8px; border-bottom: 1.5px solid var(--ink); }
-  body.v10 .hero p { grid-column: 1 / 3; font-size: 19px; padding-top: 9px; color: var(--ink); }
-  body.v12 .a10, body.v12 .a11, body.v12 .a12, body.v10 .a10 { display: none; }
+  .card.top { --pic: 107px; --hl: 27px; }
+  .card.lead { grid-column: span 2; display: grid; grid-template-columns: 216px 1fr; grid-template-rows: auto 1fr; }
+  .card.lead .tag { grid-column: 1 / 3; }
+  .card.lead svg { height: 100%; border-bottom: 0; border-right: 1.5px solid var(--ink); }
+  .card.lead h2 { font-size: 31px; padding-top: 6px; }
+  .card.lead .src { right: auto; left: 150px; border-radius: 0 0 5px 5px; }
+  .card.lead .seats { display: flex; gap: 2px; padding: 7px 8px 0; }
+  .card.lead .seats i { flex: 1; height: 17px; border-radius: 2px; }
+  .card.lead .d { background: var(--ame); color: var(--ame); } .card.lead .k { background: var(--eur); color: var(--eur); }
+  .card.lead .o { background: #9aa0aa; color: #6d7480; }
+  .card.lead p { font-size: 13.5px; color: var(--ink); padding-top: 4px; }
+  .card.lead p.key { font-family: Bahnschrift, Arial, sans-serif; font-stretch: 80%; font-size: 16px; padding-top: 3px; }
+  .card.lead p.key b { background: none; }
 
   /* briefs */
   .briefs { flex: 1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 12px; padding: 6px 10px 0; }
@@ -75,12 +78,7 @@
   footer b { letter-spacing: .8px; color: var(--asi); }
 </style>
 </head>
-<body class="v12">
-<script>
-  // design/entry.html?v=9, ?v=10 or ?v=12 picks the variant; the default is the one entered
-  var pick = /[?&]v=(9|10|12)\b/.exec(location.search);
-  if (pick) document.body.className = 'v' + pick[1];
-</script>
+<body>
 
 <header>
   <div class="kick"><span>The world's news in one picture &middot; one day only</span>
@@ -90,14 +88,88 @@
 </header>
 <div class="legend">
   <b class="t">THE DAY IN NUMBERS</b>
-  <span><b>41</b> stories from 6 regions</span><span><b>12 years</b> of Labor end in Victoria</span><span><b>18&ndash;3</b> sea court vote</span>
-  <span><b>162</b> drones at Ukraine</span><span><b>2.99M</b> rials per dollar</span><span><b>34.5%</b> Algeria turnout</span>
+  <span><b>41</b> stories</span><span><b>10 of 22</b> Taiwan councils to DPP</span><span><b>12 years</b> of Labor end in Victoria</span><span><b>18&ndash;3</b> sea court vote</span>
+  <span><b>162</b> drones at Ukraine</span><span><b>2.99M</b> rials per dollar</span>
 </div>
 
 <main>
 
+  <!-- 1 Taiwan, the lead -->
+  <article class="card asi lead">
+    <div class="tag">Asia &middot; politics &middot; energy<i>Provisional count</i></div>
+    <b class="pin">Taipei</b><i class="src">CNA, Guardian</i>
+    <svg viewBox="14 0 216 200" preserveAspectRatio="xMidYMid slice">
+      <rect width="240" height="200" fill="#fbe7df"/>
+      <rect y="176" width="240" height="24" fill="#e9c9bb"/>
+      <path d="M86 20c26 4 42 34 37 70-5 40-22 76-43 94-14-18-32-52-32-90 0-36 14-70 38-74z" fill="#15223a"/>
+      <circle cx="90" cy="40" r="8" fill="#f0c66a" stroke="#fffaf0" stroke-width="2.5"/>
+      <path d="M98 40h34" stroke="#15223a" stroke-width="2"/>
+      <text x="136" y="38" font-size="15" font-weight="700" fill="#15223a" font-family="Bahnschrift, Arial">TAIPEI</text>
+      <text x="136" y="54" font-size="13" font-weight="700" fill="#2a5caa" font-family="Bahnschrift, Arial">stays KMT</text>
+      <path d="M150 178c4-24 8-38 8-58h44c0 20 4 34 8 58z" fill="#cfd5dd" stroke="#15223a" stroke-width="2.5"/>
+      <path d="M154 158h52M158 138h44" stroke="#15223a" stroke-width="1.5" opacity=".5"/>
+      <g fill="#fff" stroke="#15223a" stroke-width="1.5"><circle cx="172" cy="108" r="11"/><circle cx="188" cy="96" r="14"/><circle cx="206" cy="82" r="11"/></g>
+      <circle cx="216" cy="150" r="15" fill="#2c7d4d" stroke="#fffaf0" stroke-width="2.5"/>
+      <path d="M208 150l6 7 10-13" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="178" y="193" text-anchor="middle" font-size="12.5" font-weight="700" fill="#15223a" font-family="Bahnschrift, Arial" letter-spacing=".5">NUCLEAR: YES</text>
+    </svg>
+    <div class="txt">
+      <h2>Taiwan votes: <em>ruling DPP gains</em>, KMT keeps Taipei</h2>
+      <div class="seats"><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="o"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i></div>
+      <p class="key"><b class="d">DPP 10</b> (was 5) &middot; <b class="o">other 1</b> &middot; <b class="k">KMT 11</b></p>
+      <p>22 cities and counties voted. A referendum backs nuclear power, about 7.4m to 4.6m.</p>
+    </div>
+  </article>
+
+  <!-- 4 Ukraine and Russia -->
+  <article class="card top eur">
+    <div class="tag">Europe &middot; conflict<i>Claimed</i></div>
+    <b class="pin">Kyiv</b><i class="src">Al Jazeera, Kyiv Ind.</i>
+    <svg viewBox="0 0 320 130" preserveAspectRatio="xMidYMid slice">
+      <rect width="320" height="130" fill="#1c2c4e"/>
+      <g fill="#fff" opacity=".8"><circle cx="20" cy="14" r="1.2"/><circle cx="70" cy="30" r="1.2"/><circle cx="140" cy="12" r="1.2"/><circle cx="200" cy="40" r="1.2"/><circle cx="300" cy="18" r="1.2"/><circle cx="250" cy="10" r="1.2"/></g>
+      <rect y="108" width="320" height="22" fill="#e9eef5"/>
+      <rect x="20" y="74" width="92" height="36" fill="#3d4f74" stroke="#0e1830" stroke-width="2"/>
+      <rect x="30" y="34" width="14" height="42" fill="#55668c" stroke="#0e1830" stroke-width="2"/><rect x="56" y="46" width="14" height="30" fill="#55668c" stroke="#0e1830" stroke-width="2"/>
+      <path d="M86 108c2-16 4-22 4-34h24c0 12 2 18 4 34z" fill="#55668c" stroke="#0e1830" stroke-width="2"/>
+      <g fill="#f6cf4a"><rect x="28" y="84" width="8" height="8"/><rect x="42" y="84" width="8" height="8"/><rect x="56" y="84" width="8" height="8"/><rect x="70" y="84" width="8" height="8"/></g>
+      <circle cx="46" cy="38" r="26" fill="#e8762c" opacity=".35"/>
+      <path d="M44 14l6 14 14-8-6 14 16 4-14 6 8 14-14-6-4 16-6-14-14 8 6-14-16-4 14-6-8-14 14 6z" fill="#f6cf4a" stroke="#e8762c" stroke-width="2"/>
+      <g stroke="#c9d3e6" stroke-width="2.5" fill="none"><path d="M176 108l14-64 14 64M182 80h16M176 56h28M166 68h48"/><path d="M256 108l12-54 12 54M261 84h14M256 64h24M248 74h40"/></g>
+      <path d="M112 62q32 14 54 6M214 68q22 12 34 6M288 74q16 8 32 0" stroke="#c9d3e6" stroke-width="1.5" fill="none"/>
+      <g fill="#e9eef5"><path d="M132 26l22 6-22 6 5-6z"/><path d="M226 20l-22 6 22 6-5-6z"/><path d="M286 44l-20 5 20 5-4-5z"/></g>
+      <text x="140" y="58" text-anchor="middle" font-size="13" font-weight="700" fill="#f6cf4a" font-family="Bahnschrift, Arial" letter-spacing=".8">162 DRONES</text>
+      <path d="M96 30h30M232 26h40M292 49h24" stroke="#e9eef5" stroke-width="1.5" stroke-dasharray="4 4"/>
+    </svg>
+    <h2>Russia, Ukraine strike <em>energy sites</em></h2>
+    <p>Kyiv counts 162 drones and 10 dead in a day; Moscow claims 1,246 downed</p>
+  </article>
+
+  <!-- 3 Kunar -->
+  <article class="card top asi">
+    <div class="tag">Asia &middot; disaster<i>Provisional</i></div>
+    <b class="pin">Asadabad</b><i class="src">AP, BBC</i>
+    <svg viewBox="0 0 320 130" preserveAspectRatio="xMidYMid slice">
+      <rect width="320" height="130" fill="#f3e2cb"/>
+      <path d="M0 78l46-44 34 30 40-48 52 50 40-30 48 40 60-34v88H0z" fill="#c9b08d"/>
+      <path d="M0 96l70-30 60 26 70-34 120 44v28H0z" fill="#a98e69"/>
+      <rect y="108" width="320" height="22" fill="#8a7252"/>
+      <rect x="22" y="72" width="130" height="38" fill="#fffaf0" stroke="#15223a" stroke-width="2.5"/>
+      <path d="M16 72h142l-10-12H26z" fill="#c8402f" stroke="#15223a" stroke-width="2.5" stroke-linejoin="round"/>
+      <rect x="78" y="84" width="18" height="26" fill="#15223a"/>
+      <g fill="#9fc3d8" stroke="#15223a" stroke-width="2"><rect x="34" y="82" width="16" height="13"/><rect x="56" y="82" width="16" height="13"/><rect x="104" y="82" width="16" height="13"/><rect x="126" y="82" width="16" height="13"/></g>
+      <text x="87" y="69" text-anchor="middle" font-size="9" font-weight="700" fill="#fff" font-family="Bahnschrift, Arial" letter-spacing="1">SCHOOL</text>
+      <g fill="#59606c"><circle cx="232" cy="34" r="22"/><circle cx="260" cy="24" r="18"/><circle cx="208" cy="48" r="16"/><circle cx="270" cy="50" r="17"/><circle cx="240" cy="14" r="14"/></g>
+      <path d="M236 44l10 18 16-14-2 22 22 2-18 12 12 18-22-6-6 20-10-20-20 10 8-20-22-8 22-6-10-20 20 10z" fill="#e8762c" stroke="#15223a" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M238 62l6 10 9-7-1 12 12 2-10 7 6 9-12-3-3 11-6-11-11 5 5-11-12-4 12-4-5-11 11 6z" fill="#f6cf4a"/>
+      <g fill="#15223a"><rect x="184" y="70" width="7" height="4" transform="rotate(30 187 72)"/><rect x="296" y="60" width="7" height="4" transform="rotate(-20 299 62)"/><rect x="176" y="96" width="6" height="4"/><rect x="300" y="92" width="6" height="4" transform="rotate(40 303 94)"/></g>
+    </svg>
+    <h2>Afghan <em>school blast</em> kills 10</h2>
+    <p>Kunar: mining explosives go off; about 110 hurt, ministry says</p>
+  </article>
+
   <!-- 1 Victoria -->
-  <article class="card oce hero">
+  <article class="card oce">
     <div class="tag">Oceania &middot; politics<i>Confirmed</i></div>
     <b class="pin">Melbourne</b><i class="src">ABC, Guardian</i>
     <svg viewBox="0 0 320 130" preserveAspectRatio="xMidYMid slice">
@@ -123,113 +195,35 @@
     <p>Australia: Jess Wilson's Coalition wins; Premier Carroll concedes</p>
   </article>
 
-  <!-- 2 Taiwan -->
-  <article class="card asi hero">
-    <div class="tag">Asia &middot; politics<i>Provisional</i></div>
-    <b class="pin">Taipei</b><i class="src">CNA, Guardian</i>
-    <svg viewBox="0 0 320 130" preserveAspectRatio="xMidYMid slice">
-      <rect width="320" height="130" fill="#fbe7df"/>
-      <rect y="108" width="320" height="22" fill="#e9c9bb"/>
-      <path d="M62 10c16 2 26 20 23 44-3 26-14 50-27 62-9-12-20-34-20-58 0-24 9-46 24-48z" fill="#15223a"/>
-      <circle cx="64" cy="24" r="6" fill="#f0c66a" stroke="#fffaf0" stroke-width="2"/>
-      <rect x="120" y="62" width="72" height="48" rx="3" fill="#fffaf0" stroke="#15223a" stroke-width="2.5"/>
-      <rect x="136" y="60" width="40" height="6" rx="2" fill="#15223a"/>
-      <text x="156" y="86" text-anchor="middle" font-size="12" font-weight="700" fill="#15223a" font-family="Bahnschrift, Arial">DPP 10</text>
-      <text x="156" y="101" text-anchor="middle" font-size="12" font-weight="700" fill="#c8402f" font-family="Bahnschrift, Arial">OF 22</text>
-      <path d="M142 24h30v38h-30z" fill="#fff" stroke="#15223a" stroke-width="2" transform="rotate(8 157 43)"/>
-      <path d="M150 38l6 7 11-14" fill="none" stroke="#c8402f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" transform="rotate(8 157 43)"/>
-      <path d="M228 110c4-22 8-34 8-52h40c0 18 4 30 8 52z" fill="#cfd5dd" stroke="#15223a" stroke-width="2.5"/>
-      <path d="M232 92h48M236 74h40" stroke="#15223a" stroke-width="1.5" opacity=".5"/>
-      <g fill="#fff" stroke="#15223a" stroke-width="1.5"><circle cx="248" cy="46" r="11"/><circle cx="264" cy="36" r="14"/><circle cx="282" cy="22" r="11"/></g>
-      <text x="224" y="121" font-size="11" font-weight="700" fill="#15223a" font-family="Bahnschrift, Arial" letter-spacing=".6">NUCLEAR: YES</text>
-      <circle cx="296" cy="88" r="15" fill="#2c7d4d" stroke="#fffaf0" stroke-width="2.5"/>
-      <path d="M288 88l6 7 10-13" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-    </svg>
-    <h2>Taiwan votes: <em>KMT holds Taipei</em></h2>
-    <p>Ruling DPP wins 10 of 22 cities and counties; voters back nuclear power</p>
-  </article>
-
-  <!-- 3 Kunar -->
+  <!-- 12 Myanmar -->
   <article class="card asi">
-    <div class="tag">Asia &middot; disaster<i>Provisional</i></div>
-    <b class="pin">Asadabad</b><i class="src">AP, BBC</i>
+    <div class="tag">Asia &middot; conflict<i>Provisional</i></div>
+    <b class="pin">Moe Bye</b><i class="src">AFP, Al Jazeera</i>
     <svg viewBox="0 0 320 130" preserveAspectRatio="xMidYMid slice">
-      <rect width="320" height="130" fill="#f3e2cb"/>
-      <path d="M0 78l46-44 34 30 40-48 52 50 40-30 48 40 60-34v88H0z" fill="#c9b08d"/>
-      <path d="M0 96l70-30 60 26 70-34 120 44v28H0z" fill="#a98e69"/>
-      <rect y="108" width="320" height="22" fill="#8a7252"/>
-      <rect x="22" y="72" width="130" height="38" fill="#fffaf0" stroke="#15223a" stroke-width="2.5"/>
-      <path d="M16 72h142l-10-12H26z" fill="#c8402f" stroke="#15223a" stroke-width="2.5" stroke-linejoin="round"/>
-      <rect x="78" y="84" width="18" height="26" fill="#15223a"/>
-      <g fill="#9fc3d8" stroke="#15223a" stroke-width="2"><rect x="34" y="82" width="16" height="13"/><rect x="56" y="82" width="16" height="13"/><rect x="104" y="82" width="16" height="13"/><rect x="126" y="82" width="16" height="13"/></g>
-      <text x="87" y="69" text-anchor="middle" font-size="9" font-weight="700" fill="#fff" font-family="Bahnschrift, Arial" letter-spacing="1">SCHOOL</text>
-      <g fill="#59606c"><circle cx="232" cy="34" r="22"/><circle cx="260" cy="24" r="18"/><circle cx="208" cy="48" r="16"/><circle cx="270" cy="50" r="17"/><circle cx="240" cy="14" r="14"/></g>
-      <path d="M236 44l10 18 16-14-2 22 22 2-18 12 12 18-22-6-6 20-10-20-20 10 8-20-22-8 22-6-10-20 20 10z" fill="#e8762c" stroke="#15223a" stroke-width="2" stroke-linejoin="round"/>
-      <path d="M238 62l6 10 9-7-1 12 12 2-10 7 6 9-12-3-3 11-6-11-11 5 5-11-12-4 12-4-5-11 11 6z" fill="#f6cf4a"/>
-      <g fill="#15223a"><rect x="184" y="70" width="7" height="4" transform="rotate(30 187 72)"/><rect x="296" y="60" width="7" height="4" transform="rotate(-20 299 62)"/><rect x="176" y="96" width="6" height="4"/><rect x="300" y="92" width="6" height="4" transform="rotate(40 303 94)"/></g>
+      <rect width="320" height="130" fill="#fbe6da"/>
+      <path d="M0 90q50-34 100-10t100-14 120 10v54H0z" fill="#b7c9a0"/>
+      <rect y="108" width="320" height="22" fill="#8fa678"/>
+      <path d="M36 20l44-8-10 10 22 4-30 4-8 12-4-12-20-2z" fill="#15223a"/>
+      <path d="M92 26q40 10 70 36" fill="none" stroke="#15223a" stroke-width="2" stroke-dasharray="5 5"/>
+      <rect x="150" y="78" width="110" height="32" fill="#fffaf0" stroke="#15223a" stroke-width="2.500"/>
+      <path d="M138 78h134l-20-16H158z" fill="#c8402f" stroke="#15223a" stroke-width="2.500" stroke-linejoin="round"/>
+      <path d="M166 62h78l-14-12h-50z" fill="#c8402f" stroke="#15223a" stroke-width="2.500" stroke-linejoin="round"/>
+      <path d="M205 50v-12" stroke="#15223a" stroke-width="3"/>
+      <text x="200" y="74" text-anchor="middle" font-size="9" font-weight="700" fill="#fff" font-family="Bahnschrift, Arial" letter-spacing="1">WEDDING HALL</text>
+      <g stroke="#15223a" stroke-width="2.500"><path d="M170 78v32M200 78v32M230 78v32"/></g>
+      <path d="M150 84q14 10 28 0t28 0 28 0 26 0" fill="none" stroke="#f0c33c" stroke-width="3"/>
+      <g fill="#59606c"><circle cx="262" cy="40" r="18"/><circle cx="282" cy="24" r="16"/><circle cx="246" cy="58" r="13"/><circle cx="296" cy="46" r="13"/></g>
+      <path d="M248 60l8 12 12-8-2 14 14 2-12 8 6 12-14-4-4 14-6-14-14 6 6-14-14-6 14-4-6-14 14 8z" fill="#e8762c" stroke="#15223a" stroke-width="2" stroke-linejoin="round"/>
+      <g fill="#15223a"><rect x="110" y="100" width="12" height="3"/><path d="M110 92v20M122 100v12" stroke="#15223a" stroke-width="2.500"/><rect x="84" y="104" width="14" height="3" transform="rotate(50 91 105)"/></g>
     </svg>
-    <h2>Afghan <em>school blast</em> kills 10</h2>
-    <p>Kunar: mining explosives go off; about 110 hurt, ministry says</p>
-  </article>
-
-  <!-- 4 Ukraine and Russia -->
-  <article class="card eur">
-    <div class="tag">Europe &middot; conflict<i>Claimed</i></div>
-    <b class="pin">Kyiv</b><i class="src">Al Jazeera, Kyiv Ind.</i>
-    <svg viewBox="0 0 320 130" preserveAspectRatio="xMidYMid slice">
-      <rect width="320" height="130" fill="#1c2c4e"/>
-      <g fill="#fff" opacity=".8"><circle cx="20" cy="14" r="1.2"/><circle cx="70" cy="30" r="1.2"/><circle cx="140" cy="12" r="1.2"/><circle cx="200" cy="40" r="1.2"/><circle cx="300" cy="18" r="1.2"/><circle cx="250" cy="10" r="1.2"/></g>
-      <rect y="108" width="320" height="22" fill="#e9eef5"/>
-      <rect x="20" y="74" width="92" height="36" fill="#3d4f74" stroke="#0e1830" stroke-width="2"/>
-      <rect x="30" y="34" width="14" height="42" fill="#55668c" stroke="#0e1830" stroke-width="2"/><rect x="56" y="46" width="14" height="30" fill="#55668c" stroke="#0e1830" stroke-width="2"/>
-      <path d="M86 108c2-16 4-22 4-34h24c0 12 2 18 4 34z" fill="#55668c" stroke="#0e1830" stroke-width="2"/>
-      <g fill="#f6cf4a"><rect x="28" y="84" width="8" height="8"/><rect x="42" y="84" width="8" height="8"/><rect x="56" y="84" width="8" height="8"/><rect x="70" y="84" width="8" height="8"/></g>
-      <circle cx="46" cy="38" r="26" fill="#e8762c" opacity=".35"/>
-      <path d="M44 14l6 14 14-8-6 14 16 4-14 6 8 14-14-6-4 16-6-14-14 8 6-14-16-4 14-6-8-14 14 6z" fill="#f6cf4a" stroke="#e8762c" stroke-width="2"/>
-      <g stroke="#c9d3e6" stroke-width="2.5" fill="none"><path d="M176 108l14-64 14 64M182 80h16M176 56h28M166 68h48"/><path d="M256 108l12-54 12 54M261 84h14M256 64h24M248 74h40"/></g>
-      <path d="M112 62q32 14 54 6M214 68q22 12 34 6M288 74q16 8 32 0" stroke="#c9d3e6" stroke-width="1.5" fill="none"/>
-      <g fill="#e9eef5"><path d="M132 26l22 6-22 6 5-6z"/><path d="M226 20l-22 6 22 6-5-6z"/><path d="M286 44l-20 5 20 5-4-5z"/></g>
-      <text x="140" y="58" text-anchor="middle" font-size="13" font-weight="700" fill="#f6cf4a" font-family="Bahnschrift, Arial" letter-spacing=".8">162 DRONES</text>
-      <path d="M96 30h30M232 26h40M292 49h24" stroke="#e9eef5" stroke-width="1.5" stroke-dasharray="4 4"/>
-    </svg>
-    <h2>Russia, Ukraine strike <em>energy sites</em></h2>
-    <p>Kyiv counts 162 drones and 10 dead in a day; Moscow claims 1,246 downed</p>
-  </article>
-
-  <!-- 5 Tirana -->
-  <article class="card eur">
-    <div class="tag">Europe &middot; protest<i>Confirmed</i></div>
-    <b class="pin">Tirana</b><i class="src">AP, AFP</i>
-    <svg viewBox="0 0 320 130" preserveAspectRatio="xMidYMid slice">
-      <rect width="320" height="130" fill="#e3eaf6"/>
-      <g fill="#c5d0e4"><rect x="10" y="30" width="46" height="80"/><rect x="62" y="48" width="38" height="62"/><rect x="250" y="38" width="60" height="72"/></g>
-      <rect y="108" width="320" height="22" fill="#9aa7bf"/>
-      <rect x="226" y="72" width="80" height="34" rx="4" fill="#2a5caa" stroke="#15223a" stroke-width="2.5"/>
-      <rect x="232" y="78" width="22" height="13" fill="#bfe0f2" stroke="#15223a" stroke-width="2"/>
-      <circle cx="244" cy="108" r="8" fill="#15223a"/><circle cx="290" cy="108" r="8" fill="#15223a"/>
-      <rect x="252" y="62" width="26" height="10" fill="#15223a"/><path d="M252 67l-18-6" stroke="#15223a" stroke-width="6" stroke-linecap="round"/>
-      <path d="M234 61q-50-30-104 12" fill="none" stroke="#5fb4e6" stroke-width="7" stroke-linecap="round" stroke-dasharray="14 5"/>
-      <g fill="#fff" opacity=".9"><circle cx="150" cy="96" r="12"/><circle cx="168" cy="90" r="14"/><circle cx="188" cy="98" r="11"/></g>
-      <path d="M30 50v40" stroke="#15223a" stroke-width="3"/><path d="M30 34h40v26H30z" fill="#c8402f" stroke="#15223a" stroke-width="2"/>
-      <path d="M44 41l6 6 6-6v8l-6 6-6-6z" fill="#15223a"/>
-      <g fill="#15223a">
-        <circle cx="22" cy="82" r="8"/><path d="M10 130v-26q0-12 12-12t12 12v26z"/>
-        <circle cx="52" cy="78" r="8"/><path d="M40 130v-30q0-12 12-12t12 12v30z"/>
-        <circle cx="84" cy="84" r="8"/><path d="M72 130v-24q0-12 12-12t12 12v24z"/>
-        <circle cx="116" cy="80" r="8"/><path d="M104 130v-28q0-12 12-12t12 12v28z"/>
-      </g>
-      <path d="M58 90L74 60M110 92L96 62M124 92l14-28" stroke="#15223a" stroke-width="6" stroke-linecap="round"/>
-      <rect x="84" y="34" width="44" height="24" fill="#fffaf0" stroke="#15223a" stroke-width="2.5" transform="rotate(-6 106 46)"/>
-      <path d="M92 43h28M92 50h20" stroke="#c8402f" stroke-width="3.5" transform="rotate(-6 106 46)"/>
-    </svg>
-    <h2><em>Tirana protest</em> turns violent</h2>
-    <p>Albania: thousands demand PM Rama quit; 30 injured, 3 arrested</p>
+    <h2>Myanmar <em>air strikes</em> kill dozens</h2>
+    <p>Wedding at Moe Bye hit, about 20 dead, witnesses say; other sites struck</p>
   </article>
 
   <!-- 6 Falklands ruling -->
   <article class="card ame">
-    <div class="tag">Americas &middot; law<i>Confirmed</i></div>
-    <b class="pin">Hamburg</b><i class="src">ITLOS, AFP</i>
+    <div class="tag">Americas &middot; law &middot; energy<i>Confirmed</i></div>
+    <b class="pin">South Atlantic</b><i class="src">ITLOS, AFP</i>
     <svg viewBox="0 0 320 130" preserveAspectRatio="xMidYMid slice">
       <rect width="320" height="130" fill="#dcebf1"/>
       <path d="M0 62q20-12 38-8t30-6 26 6 18 8H0z" fill="#8fa98a"/>
@@ -241,10 +235,36 @@
       <path d="M258 52h26" stroke="#15223a" stroke-width="3"/><path d="M284 52c-4-8 2-10 2-16 6 4 8 10 4 16z" fill="#f6cf4a" stroke="#e8762c" stroke-width="1.5"/>
       <rect x="20" y="96" width="92" height="12" rx="3" fill="#6b4226" stroke="#15223a" stroke-width="2.5"/>
       <g transform="rotate(-28 70 70)"><rect x="42" y="52" width="56" height="26" rx="5" fill="#8a5a34" stroke="#15223a" stroke-width="2.5"/><rect x="64" y="78" width="10" height="46" rx="3" fill="#8a5a34" stroke="#15223a" stroke-width="2.5"/><path d="M52 52v26M88 52v26" stroke="#15223a" stroke-width="2.5"/></g>
-      <text x="150" y="38" text-anchor="middle" font-size="34" font-weight="700" fill="#15223a" font-family="Bahnschrift, Arial">18&#8211;3</text>
+      <text x="150" y="56" text-anchor="middle" font-size="30" font-weight="700" fill="#15223a" font-family="Bahnschrift, Arial">18&#8211;3</text>
     </svg>
     <h2>Sea court <em>rejects Argentina</em> 18&ndash;3</h2>
-    <p>Tribunal will not halt the oil project off the Falkland Islands</p>
+    <p>Hamburg tribunal will not halt the oil project off the Falkland Islands</p>
+  </article>
+
+  <!-- 10 Israel -->
+  <article class="card mde">
+    <div class="tag">Mid East &middot; politics<i>Confirmed</i></div>
+    <b class="pin">Jerusalem</b><i class="src">Times of Israel, NYT</i>
+    <svg viewBox="0 0 320 130" preserveAspectRatio="xMidYMid slice">
+      <rect width="320" height="130" fill="#eee4f2"/>
+      <rect y="108" width="320" height="22" fill="#cdb9d6"/>
+      <rect x="138" y="96" width="44" height="14" fill="#5b3a1e" stroke="#15223a" stroke-width="2"/>
+      <path d="M140 96V42q0-10 20-10t20 10v54z" fill="#7a3f8e" stroke="#15223a" stroke-width="2.5"/>
+      <rect x="132" y="78" width="56" height="10" rx="3" fill="#5b2f6b" stroke="#15223a" stroke-width="2"/>
+      <text x="160" y="66" text-anchor="middle" font-size="18" font-weight="700" fill="#f0c66a" font-family="Bahnschrift, Arial">PM</text>
+      <path d="M118 30a46 30 0 0 1 84 0" fill="none" stroke="#15223a" stroke-width="3.5" stroke-linecap="round"/><path d="M206 20l-2 14-12-6z" fill="#15223a"/>
+      <circle cx="60" cy="50" r="13" fill="#e9b990"/><path d="M47 48q0-14 13-14t13 14q-6-8-13-8t-13 8z" fill="#e6e6e6"/>
+      <path d="M34 112V82q0-16 26-16t26 16v30z" fill="#15223a"/><path d="M54 66h12l-6 16z" fill="#fff"/><path d="M58 70h4l1 14-3 4-3-4z" fill="#2a5caa"/>
+      <path d="M84 84l34-8" stroke="#15223a" stroke-width="9" stroke-linecap="round"/><circle cx="121" cy="75" r="5.500" fill="#e9b990"/>
+      <circle cx="262" cy="50" r="13" fill="#e9b990"/><path d="M249 47q1-12 13-12t13 12q-7-5-13-5t-13 5z" fill="#6f6f6f"/>
+      <path d="M236 112V82q0-16 26-16t26 16v30z" fill="#3d4f74"/><path d="M256 66h12l-6 16z" fill="#fff"/><path d="M260 70h4l1 14-3 4-3-4z" fill="#c8402f"/>
+      <text x="60" y="119" text-anchor="middle" font-size="10" stroke="#eee4f2" stroke-width="3" paint-order="stroke" font-weight="700" fill="#15223a" font-family="Bahnschrift, Arial" letter-spacing=".5">NETANYAHU</text>
+      <text x="262" y="119" text-anchor="middle" font-size="10" stroke="#eee4f2" stroke-width="3" paint-order="stroke" font-weight="700" fill="#15223a" font-family="Bahnschrift, Arial" letter-spacing=".5">EISENKOT</text>
+      <rect x="296" y="14" width="3" height="96" fill="#15223a"/>
+      <g transform="translate(266 14)"><rect width="30" height="22" fill="#fff" stroke="#15223a" stroke-width="1.500"/><path d="M0 4h30M0 18h30" stroke="#2a5caa" stroke-width="2.500"/><path d="M15 6.500l4 7h-8zM15 15.500l-4-7h8z" fill="none" stroke="#2a5caa" stroke-width="1.300"/></g>
+    </svg>
+    <h2>Netanyahu <em>offers rival</em> first turn</h2>
+    <p>Israel: Eisenkot could be PM first in a unity deal; no agreement yet</p>
   </article>
 
   <!-- 7 Copa Libertadores -->
@@ -315,33 +335,8 @@
     <p>1,541 communes choose councils; early turnout figure 34.5%</p>
   </article>
 
-  <!-- 10 Israel -->
-  <article class="card mde x10">
-    <div class="tag">Mid East &middot; politics<i>Confirmed</i></div>
-    <b class="pin">Jerusalem</b><i class="src">Times of Israel, NYT</i>
-    <svg viewBox="0 0 320 130" preserveAspectRatio="xMidYMid slice">
-      <rect width="320" height="130" fill="#eee4f2"/>
-      <rect y="108" width="320" height="22" fill="#cdb9d6"/>
-      <rect x="138" y="96" width="44" height="14" fill="#5b3a1e" stroke="#15223a" stroke-width="2"/>
-      <path d="M140 96V42q0-10 20-10t20 10v54z" fill="#7a3f8e" stroke="#15223a" stroke-width="2.5"/>
-      <rect x="132" y="78" width="56" height="10" rx="3" fill="#5b2f6b" stroke="#15223a" stroke-width="2"/>
-      <text x="160" y="66" text-anchor="middle" font-size="18" font-weight="700" fill="#f0c66a" font-family="Bahnschrift, Arial">PM</text>
-      <path d="M118 30a46 30 0 0 1 84 0" fill="none" stroke="#15223a" stroke-width="3.5" stroke-linecap="round"/><path d="M206 20l-2 14-12-6z" fill="#15223a"/>
-      <text x="160" y="14" text-anchor="middle" font-size="11" font-weight="700" fill="#15223a" font-family="Bahnschrift, Arial" letter-spacing="1">ROTATION</text>
-      <circle cx="60" cy="50" r="13" fill="#e9b990"/><path d="M47 48q0-14 13-14t13 14q-6-8-13-8t-13 8z" fill="#e6e6e6"/>
-      <path d="M34 112V82q0-16 26-16t26 16v30z" fill="#15223a"/><path d="M54 66h12l-6 16z" fill="#fff"/><path d="M58 70h4l1 14-3 4-3-4z" fill="#2a5caa"/>
-      <path d="M84 84l34-8" stroke="#15223a" stroke-width="9" stroke-linecap="round"/><circle cx="121" cy="75" r="5.500" fill="#e9b990"/>
-      <circle cx="262" cy="50" r="13" fill="#e9b990"/><path d="M249 47q1-12 13-12t13 12q-7-5-13-5t-13 5z" fill="#6f6f6f"/>
-      <path d="M236 112V82q0-16 26-16t26 16v30z" fill="#3d4f74"/><path d="M256 66h12l-6 16z" fill="#fff"/><path d="M260 70h4l1 14-3 4-3-4z" fill="#c8402f"/>
-      <rect x="296" y="14" width="3" height="96" fill="#15223a"/>
-      <g transform="translate(266 14)"><rect width="30" height="22" fill="#fff" stroke="#15223a" stroke-width="1.500"/><path d="M0 4h30M0 18h30" stroke="#2a5caa" stroke-width="2.500"/><path d="M15 6.500l4 7h-8zM15 15.500l-4-7h8z" fill="none" stroke="#2a5caa" stroke-width="1.300"/></g>
-    </svg>
-    <h2>Netanyahu <em>offers rival</em> first turn</h2>
-    <p>Israel: Eisenkot could be PM first in a unity deal; no agreement yet</p>
-  </article>
-
   <!-- 11 New York parade -->
-  <article class="card ame x11">
+  <article class="card ame">
     <div class="tag">Americas &middot; culture<i>Confirmed</i></div>
     <b class="pin">New York</b><i class="src">AP, Guardian</i>
     <svg viewBox="0 0 320 130" preserveAspectRatio="xMidYMid slice">
@@ -360,38 +355,13 @@
     <p>First postponement in its history, after a storm</p>
   </article>
 
-  <!-- 12 Myanmar -->
-  <article class="card asi x12">
-    <div class="tag">Asia &middot; conflict<i>Provisional</i></div>
-    <b class="pin">Moe Bye</b><i class="src">AFP, Al Jazeera</i>
-    <svg viewBox="0 0 320 130" preserveAspectRatio="xMidYMid slice">
-      <rect width="320" height="130" fill="#fbe6da"/>
-      <path d="M0 90q50-34 100-10t100-14 120 10v54H0z" fill="#b7c9a0"/>
-      <rect y="108" width="320" height="22" fill="#8fa678"/>
-      <path d="M36 20l44-8-10 10 22 4-30 4-8 12-4-12-20-2z" fill="#15223a"/>
-      <path d="M92 26q40 10 70 36" fill="none" stroke="#15223a" stroke-width="2" stroke-dasharray="5 5"/>
-      <rect x="150" y="78" width="110" height="32" fill="#fffaf0" stroke="#15223a" stroke-width="2.500"/>
-      <path d="M138 78h134l-20-16H158z" fill="#c8402f" stroke="#15223a" stroke-width="2.500" stroke-linejoin="round"/>
-      <path d="M166 62h78l-14-12h-50z" fill="#c8402f" stroke="#15223a" stroke-width="2.500" stroke-linejoin="round"/>
-      <path d="M205 50v-12" stroke="#15223a" stroke-width="3"/>
-      <g stroke="#15223a" stroke-width="2.500"><path d="M170 78v32M200 78v32M230 78v32"/></g>
-      <path d="M150 84q14 10 28 0t28 0 28 0 26 0" fill="none" stroke="#f0c33c" stroke-width="3"/>
-      <g fill="#59606c"><circle cx="262" cy="40" r="18"/><circle cx="282" cy="24" r="16"/><circle cx="246" cy="58" r="13"/><circle cx="296" cy="46" r="13"/></g>
-      <path d="M248 60l8 12 12-8-2 14 14 2-12 8 6 12-14-4-4 14-6-14-14 6 6-14-14-6 14-4-6-14 14 8z" fill="#e8762c" stroke="#15223a" stroke-width="2" stroke-linejoin="round"/>
-      <g fill="#15223a"><rect x="110" y="100" width="12" height="3"/><path d="M110 92v20M122 100v12" stroke="#15223a" stroke-width="2.500"/><rect x="84" y="104" width="14" height="3" transform="rotate(50 91 105)"/></g>
-    </svg>
-    <h2>Myanmar <em>air strikes</em> kill dozens</h2>
-    <p>Wedding at Moe Bye hit, about 20 dead, witnesses say; other sites struck</p>
-  </article>
-
 </main>
 
 <section class="briefs">
   <div>
     <h3>Conflict &middot; politics</h3>
     <ul>
-      <li class="mde a10"><b>ISRAEL</b> Netanyahu offers Eisenkot first turn as PM</li>
-      <li class="asi a12"><b>MYANMAR</b> Air strikes kill dozens; wedding hit</li>
+      <li class="eur"><b>ALBANIA</b> Tirana protest turns violent; 30 injured</li>
       <li class="mde"><b>GAZA</b> MSF: Israeli strike killed 2 of its clinic guards</li>
       <li class="mde"><b>WEST BANK</b> Settler raids near Ramallah wound 6</li>
       <li class="mde"><b>PALESTINE</b> 8 nations urge elections in early 2027</li>
@@ -399,7 +369,6 @@
       <li class="mde"><b>YEMEN</b> UN: 1.8 million face emergency hunger</li>
       <li class="afr"><b>GULF OF ADEN</b> Pirates seize cargo ship, then leave</li>
       <li class="asi"><b>BANGLADESH</b> Party clashes block Dhaka highway</li>
-      <li class="asi"><b>JAPAN</b> Push to debate nuclear-powered submarines</li>
       <li class="eur"><b>SPAIN</b> Campaign ends before Sunday's election</li>
       <li class="eur"><b>FRANCE</b> Police search Le Pen aide's home</li>
     </ul>
@@ -416,12 +385,12 @@
       <li class="ame"><b>USA</b> Air Force: cloud secure after hack report</li>
       <li class="ame"><b>CRYPTO</b> Trump-backed WLFI token falls about 50%</li>
       <li class="eur"><b>SWEDEN</b> Saab wins &euro;450m radar order from Ukraine</li>
+      <li class="eur"><b>FRANCE</b> Plan for a strategic rare-earth reserve</li>
     </ul>
   </div>
   <div>
     <h3>Society &middot; sport &middot; culture</h3>
     <ul>
-      <li class="ame a11"><b>NEW YORK</b> Macy's 100th parade, 2 days late</li>
       <li class="afr"><b>SOUTH AFRICA</b> State funeral for Mlambo-Ngcuka</li>
       <li class="eur"><b>PARIS &middot; ROME</b> Marches against violence on women</li>
       <li class="eur"><b>GREECE</b> 1,100 migrants reach Crete in 2 days; 2 dead</li>
