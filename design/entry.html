@@ -7,7 +7,7 @@
   :root {
     --paper: #f5efe2; --card: #fffaf0; --ink: #15223a; --soft: #4a5468;
     --oce: #0d8a8c; --asi: #c8402f; --eur: #2a5caa; --afr: #c2850c; --ame: #2c7d4d; --mde: #7a3f8e;
-    --pic: 86px; --hl: 26px; --sub: 12.5px; --brief: 15px; --bline: 20px;
+    --pic: 80px; --hl: 22px; --sub: 11.5px; --brief: 15px; --bline: 20px;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { width: 1024px; height: 1024px; overflow: hidden; }
@@ -25,10 +25,10 @@
                 letter-spacing: 1px; color: var(--paper); display: flex; gap: 13px; }
   header .key i { display: inline-block; width: 11px; height: 11px; border-radius: 50%; background: var(--c); margin-right: 5px;
                   box-shadow: 0 0 0 1.5px var(--paper); vertical-align: -1px; }
-  .legend { display: flex; gap: 0; align-items: center; padding: 4px 10px 3px; font-size: 14.5px; font-stretch: 80%; white-space: nowrap;
+  .legend { display: flex; gap: 0; align-items: center; padding: 4px 10px 3px; font-size: 13px; font-stretch: 75%; gap: 4px; white-space: nowrap;
             border-bottom: 2px solid var(--ink); background: #e9dfc9; justify-content: space-between; }
-  .legend b { font-weight: 700; color: var(--asi); font-size: 16px; margin-right: 2px; }
-  .legend b.t { color: var(--ink); font-size: 13px; letter-spacing: 1.4px; }
+  .legend b { font-weight: 700; color: var(--asi); font-size: 15px; margin-right: 2px; }
+  .legend b.t { color: var(--ink); font-size: 12.5px; letter-spacing: 1px; }
 
   header .map { position: absolute; right: 12px; top: 23px; width: 150px; height: 66px; }
   header .map circle { fill: var(--c); stroke: var(--paper); stroke-width: 1.3; }
@@ -37,7 +37,8 @@
   .afr { --c: var(--afr); } .ame { --c: var(--ame); } .mde { --c: var(--mde); }
 
   /* story cards */
-  main { display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: 220px 194px 194px; gap: 7px; padding: 7px 9px 0; }
+  main { display: grid; grid-template-columns: repeat(20, 1fr); grid-template-rows: 220px 194px 194px; gap: 7px; padding: 7px 9px 0; }
+  .card { grid-column: span 4; }
   .card { position: relative; background: var(--card); border-radius: 5px; overflow: hidden; display: flex; flex-direction: column;
           box-shadow: 0 0 0 1.5px var(--ink); }
   .card .tag { background: var(--c); color: #fff; font-size: 13px; font-weight: 700; font-stretch: 85%; letter-spacing: 1.2px;
@@ -56,11 +57,15 @@
   .card p { font-family: Georgia, serif; font-size: var(--sub); line-height: 1.18; color: var(--soft); padding: 3px 8px 0; }
   body.v9 .card p { display: none; }
 
-  .card.top { --pic: 107px; --hl: 27px; }
-  .card.lead { grid-column: span 2; display: grid; grid-template-columns: 216px 1fr; grid-template-rows: auto 1fr; }
+  .card.top { grid-column: span 5; --pic: 107px; --hl: 27px; --sub: 12.5px; }
+  .card:not(.top):not(.lead) .tag { font-size: 11.5px; letter-spacing: .5px; padding: 2px 5px 1px 6px; }
+  .card:not(.top):not(.lead) .tag i { font-size: 10px; letter-spacing: .3px; padding: 0 3px; }
+  .card:not(.top):not(.lead) .src, .card:not(.top):not(.lead) .pin { font-size: 10.5px; top: 19px; }
+  .card:not(.top):not(.lead) h2, .card:not(.top):not(.lead) p { padding-left: 6px; padding-right: 5px; }
+  .card.lead { grid-column: span 10; display: grid; grid-template-columns: 216px 1fr; grid-template-rows: auto 1fr; }
   .card.lead .tag { grid-column: 1 / 3; }
   .card.lead svg { height: 100%; border-bottom: 0; border-right: 1.5px solid var(--ink); }
-  .card.lead h2 { font-size: 31px; padding-top: 6px; }
+  .card.lead h2 { font-size: 30px; padding-top: 6px; }
   .card.lead .src { right: auto; left: 150px; border-radius: 0 0 5px 5px; }
   .card.lead .seats { display: flex; gap: 2px; padding: 7px 8px 0; }
   .card.lead .seats i { flex: 1; height: 17px; border-radius: 2px; }
@@ -77,6 +82,9 @@
   .briefs ul { list-style: none; }
   .briefs li { font-size: var(--brief); line-height: var(--bline); font-stretch: 80%; white-space: nowrap; overflow: hidden;
                border-bottom: 1px dotted #b9ae97; }
+  .briefs li { display: flex; gap: 4px; }
+  .briefs li u { margin-left: auto; flex: none; text-decoration: none; font-size: 11.5px; color: #8a8271; letter-spacing: .2px; }
+  .briefs li b { flex: none; }
   .briefs li b { color: var(--c); font-weight: 700; letter-spacing: .4px; margin-right: 3px; }
   footer { font-size: 13px; font-stretch: 78%; color: var(--ink); padding: 3px 10px 3px; margin: 3px 0 0; background: #e9dfc9;
            border-top: 2px solid var(--ink); display: flex; justify-content: space-between; white-space: nowrap; }
@@ -106,9 +114,9 @@
   </svg>
 </header>
 <div class="legend">
-  <b class="t">THE DAY IN NUMBERS</b>
-  <span><b>41</b> stories</span><span><b>10 of 22</b> Taiwan councils to DPP</span><span><b>12 years</b> of Labor end in Victoria</span><span><b>18&ndash;3</b> sea court vote</span>
-  <span><b>110</b> hurt in Kunar blast</span><span><b>2.99M</b> rials per dollar</span>
+  <b class="t">THE DAY IN UTC, ABOUT</b>
+  <span><b>05:30</b> Kunar blast</span><span><b>06:30</b> ship seized, Yemen</span><span><b>08:00</b> Taiwan polls close</span>
+  <span><b>09:30</b> Victoria concession</span><span><b>11:00</b> sea court ruling</span><span><b>13:30</b> Macy's parade</span><span><b>17:30</b> LA quake</span>
 </div>
 
 <main>
@@ -134,7 +142,7 @@
       <circle cx="150" cy="171" r="6" fill="#2a5caa" stroke="#15223a" stroke-width="1.5"/><text x="162" y="176" font-size="14" font-weight="700" fill="#2a5caa" font-family="Bahnschrift, Arial">KMT 3</text>
     </svg>
     <div class="txt">
-      <h2>Taiwan votes: <em>ruling DPP gains</em>, KMT keeps Taipei</h2>
+      <h2>Taiwan votes: <em>KMT keeps Taipei</em>, ruling DPP up to 10 of 22</h2>
       <div class="seats"><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="o"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i></div>
       <p class="key"><b class="d">DPP 10</b> (was 5) &middot; <b class="o">other 1</b> &middot; <b class="k">KMT 11</b> &nbsp;of 22</p>
       <p>All 22 cities and counties voted. A referendum backs nuclear power, about 7.4m to 4.6m.</p>
@@ -239,9 +247,39 @@
     <p>Wedding at Moe Bye hit, about 20 dead, witnesses say; other sites struck</p>
   </article>
 
+  <!-- 5 Tirana -->
+  <article class="card eur">
+    <div class="tag"><b class="no">6</b>Europe &middot; protest<i>Confirmed</i></div>
+    <b class="pin">Tirana</b><i class="src">AP, AFP</i>
+    <svg viewBox="0 0 320 130" preserveAspectRatio="xMidYMid slice">
+      <rect width="320" height="130" fill="#e3eaf6"/>
+      <g fill="#c5d0e4"><rect x="10" y="30" width="46" height="80"/><rect x="62" y="48" width="38" height="62"/><rect x="250" y="38" width="60" height="72"/></g>
+      <rect y="108" width="320" height="22" fill="#9aa7bf"/>
+      <rect x="226" y="72" width="80" height="34" rx="4" fill="#2a5caa" stroke="#15223a" stroke-width="2.5"/>
+      <rect x="232" y="78" width="22" height="13" fill="#bfe0f2" stroke="#15223a" stroke-width="2"/>
+      <circle cx="244" cy="108" r="8" fill="#15223a"/><circle cx="290" cy="108" r="8" fill="#15223a"/>
+      <rect x="252" y="62" width="26" height="10" fill="#15223a"/><path d="M252 67l-18-6" stroke="#15223a" stroke-width="6" stroke-linecap="round"/>
+      <path d="M234 61q-50-30-104 12" fill="none" stroke="#5fb4e6" stroke-width="7" stroke-linecap="round" stroke-dasharray="14 5"/>
+      <g fill="#fff" opacity=".9"><circle cx="150" cy="96" r="12"/><circle cx="168" cy="90" r="14"/><circle cx="188" cy="98" r="11"/></g>
+      <path d="M30 50v40" stroke="#15223a" stroke-width="3"/><path d="M30 34h40v26H30z" fill="#c8402f" stroke="#15223a" stroke-width="2"/>
+      <path d="M44 41l6 6 6-6v8l-6 6-6-6z" fill="#15223a"/>
+      <g fill="#15223a">
+        <circle cx="22" cy="82" r="8"/><path d="M10 130v-26q0-12 12-12t12 12v26z"/>
+        <circle cx="52" cy="78" r="8"/><path d="M40 130v-30q0-12 12-12t12 12v30z"/>
+        <circle cx="84" cy="84" r="8"/><path d="M72 130v-24q0-12 12-12t12 12v24z"/>
+        <circle cx="116" cy="80" r="8"/><path d="M104 130v-28q0-12 12-12t12 12v28z"/>
+      </g>
+      <path d="M58 90L74 60M110 92L96 62M124 92l14-28" stroke="#15223a" stroke-width="6" stroke-linecap="round"/>
+      <rect x="84" y="34" width="44" height="24" fill="#fffaf0" stroke="#15223a" stroke-width="2.5" transform="rotate(-6 106 46)"/>
+      <path d="M92 43h28M92 50h20" stroke="#c8402f" stroke-width="3.5" transform="rotate(-6 106 46)"/>
+    </svg>
+    <h2><em>Tirana protest</em> turns violent</h2>
+    <p>Albania: thousands demand PM Rama quit; 30 injured, 3 arrested</p>
+  </article>
+
   <!-- 6 Falklands ruling -->
   <article class="card ame">
-    <div class="tag"><b class="no">6</b>Americas &middot; law<i>Confirmed</i></div>
+    <div class="tag"><b class="no">7</b>Americas &middot; law<i>Confirmed</i></div>
     <b class="pin">South Atlantic</b><i class="src">ITLOS, AFP</i>
     <svg viewBox="0 0 320 130" preserveAspectRatio="xMidYMid slice">
       <rect width="320" height="130" fill="#dcebf1"/>
@@ -262,8 +300,8 @@
 
   <!-- 10 Israel -->
   <article class="card mde">
-    <div class="tag"><b class="no">7</b>Mid East &middot; politics<i>Confirmed</i></div>
-    <b class="pin">Jerusalem</b><i class="src">Times of Israel, NYT</i>
+    <div class="tag"><b class="no">8</b>Mid East &middot; politics<i>Confirmed</i></div>
+    <b class="pin">Jerusalem</b><i class="src">Times of Israel</i>
     <svg viewBox="0 0 320 130" preserveAspectRatio="xMidYMid slice">
       <rect width="320" height="130" fill="#eee4f2"/>
       <rect y="108" width="320" height="22" fill="#cdb9d6"/>
@@ -288,7 +326,7 @@
 
   <!-- 7 Copa Libertadores -->
   <article class="card ame">
-    <div class="tag"><b class="no">8</b>Americas &middot; sport<i>Confirmed</i></div>
+    <div class="tag"><b class="no">9</b>Americas &middot; sport<i>Confirmed</i></div>
     <b class="pin">Montevideo</b><i class="src">AP, ESPN</i>
     <svg viewBox="0 0 320 130" preserveAspectRatio="xMidYMid slice">
       <rect width="320" height="130" fill="#dcefdf"/>
@@ -311,8 +349,8 @@
 
   <!-- 8 Iran rial -->
   <article class="card mde">
-    <div class="tag"><b class="no">9</b>Mid East &middot; economy<i>Confirmed</i></div>
-    <b class="pin">Tehran</b><i class="src">Arab News, Reuters</i>
+    <div class="tag"><b class="no">10</b>Mid East &middot; economy<i>Confirmed</i></div>
+    <b class="pin">Tehran</b><i class="src">Arab News</i>
     <svg viewBox="0 0 320 130" preserveAspectRatio="xMidYMid slice">
       <rect width="320" height="130" fill="#f0e5f3"/>
       <g stroke="#d9c6de" stroke-width="1.5"><path d="M20 30h280M20 56h280M20 82h280"/></g>
@@ -331,7 +369,7 @@
 
   <!-- 9 Algeria -->
   <article class="card afr">
-    <div class="tag"><b class="no">10</b>Africa &middot; politics<i>Provisional</i></div>
+    <div class="tag"><b class="no">11</b>Africa &middot; politics<i>Provisional</i></div>
     <b class="pin">Algiers</b><i class="src">APS</i>
     <svg viewBox="0 0 320 130" preserveAspectRatio="xMidYMid slice">
       <rect width="320" height="130" fill="#faeed2"/>
@@ -354,9 +392,31 @@
     <p>1,541 communes choose councils; early turnout figure 34.5%</p>
   </article>
 
+  <!-- Los Angeles quake -->
+  <article class="card ame">
+    <div class="tag"><b class="no">12</b>Americas &middot; science<i>Confirmed</i></div>
+    <b class="pin">Los Angeles</b><i class="src">USGS, Wash. Post</i>
+    <svg viewBox="0 0 320 130" preserveAspectRatio="xMidYMid slice">
+      <rect width="320" height="130" fill="#dcebf1"/>
+      <rect y="78" width="320" height="52" fill="#6fa9c4"/>
+      <path d="M0 96q20-6 40 0t40 0 40 0 40 0 40 0 40 0 40 0 40 0" fill="none" stroke="#dcebf1" stroke-width="2" opacity=".7"/>
+      <path d="M190 78h130v52H170z" fill="#e3cf9c"/>
+      <g fill="#b9c8dc" stroke="#15223a" stroke-width="2"><rect x="232" y="38" width="22" height="42"/><rect x="258" y="24" width="20" height="56"/><rect x="282" y="46" width="24" height="34"/></g>
+      <path d="M96 84h110" stroke="#15223a" stroke-width="5"/><path d="M106 84v26M130 84v26M154 84v26M178 84v26" stroke="#15223a" stroke-width="3"/>
+      <rect x="92" y="72" width="16" height="12" fill="#c8402f" stroke="#15223a" stroke-width="2"/>
+      <path d="M8 44h34l6-10 8 22 8-36 9 54 9-62 8 46 7-20 6 6h36" fill="none" stroke="#c8402f" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+      <g fill="none" stroke="#15223a" stroke-width="2" opacity=".55"><circle cx="64" cy="100" r="9"/><circle cx="64" cy="100" r="18"/><circle cx="64" cy="100" r="27"/></g>
+      <circle cx="64" cy="100" r="4" fill="#c8402f"/>
+      <rect x="150" y="18" width="70" height="34" rx="4" fill="#fffaf0" stroke="#15223a" stroke-width="2.5"/>
+      <text x="185" y="43" text-anchor="middle" font-size="24" font-weight="700" fill="#c8402f" font-family="Bahnschrift, Arial">M 5.0</text>
+    </svg>
+    <h2><em>Magnitude 5.0</em> quake off Los Angeles</h2>
+    <p>Dozens of aftershocks; minor damage, no serious injuries reported</p>
+  </article>
+
   <!-- 11 New York parade -->
   <article class="card ame">
-    <div class="tag"><b class="no">11</b>Americas &middot; culture<i>Confirmed</i></div>
+    <div class="tag"><b class="no">13</b>Americas &middot; culture<i>Confirmed</i></div>
     <b class="pin">New York</b><i class="src">AP, Guardian</i>
     <svg viewBox="0 0 320 130" preserveAspectRatio="xMidYMid slice">
       <rect width="320" height="130" fill="#dcecfb"/>
@@ -380,46 +440,44 @@
   <div>
     <h3>Conflict &middot; politics</h3>
     <ul>
-      <li class="eur"><b>ALBANIA</b> Tirana protest turns violent; 30 injured</li>
-      <li class="mde"><b>GAZA</b> MSF: Israeli strike killed 2 of its clinic guards</li>
-      <li class="mde"><b>WEST BANK</b> Settler raids near Ramallah wound 6</li>
-      <li class="mde"><b>PALESTINE</b> 8 nations urge elections in early 2027</li>
-      <li class="mde"><b>RIYADH</b> Coalition says it downed a Houthi missile</li>
-      <li class="mde"><b>YEMEN</b> UN: 1.8 million face emergency hunger</li>
-      <li class="afr"><b>GULF OF ADEN</b> Pirates seize cargo ship, then leave</li>
-      <li class="asi"><b>BANGLADESH</b> Party clashes block Dhaka highway</li>
-      <li class="eur"><b>SPAIN</b> Campaign ends before Sunday's election</li>
-      <li class="eur"><b>FRANCE</b> Police search Le Pen aide's home</li>
+      <li class="mde"><b>GAZA</b> MSF: Israeli strike killed 2 clinic guards<u>Guardian</u></li>
+      <li class="mde"><b>WEST BANK</b> Settler raids near Ramallah wound 6<u>AA</u></li>
+      <li class="mde"><b>PALESTINE</b> 8 nations urge vote by early 2027<u>Reuters</u></li>
+      <li class="mde"><b>RIYADH</b> Coalition says it downed a Houthi missile<u>Reuters</u></li>
+      <li class="mde"><b>YEMEN</b> UN: 1.8 million face emergency hunger<u>Al Jazeera</u></li>
+      <li class="afr"><b>GULF OF ADEN</b> Pirates seize cargo ship, then leave<u>AFP</u></li>
+      <li class="asi"><b>BANGLADESH</b> Party clashes block a highway<u>Dhaka Trib.</u></li>
+      <li class="eur"><b>SPAIN</b> Campaign ends before Sunday's election<u>Euronews</u></li>
+      <li class="eur"><b>FRANCE</b> Police search Le Pen aide's home<u>Euronews</u></li>
     </ul>
   </div>
   <div>
     <h3>Science &middot; health &middot; climate &middot; tech &middot; money</h3>
     <ul>
-      <li class="oce"><b>NEW ZEALAND</b> Rocket Lab sets yearly launch record</li>
-      <li class="ame"><b>LOS ANGELES</b> Magnitude 5.0 quake strikes offshore</li>
-      <li class="mde"><b>IRAN</b> Bootleg alcohol kills more than 20</li>
-      <li class="ame"><b>PERU &middot; ECUADOR</b> El Ni&ntilde;o rains flood cities</li>
-      <li class="eur"><b>EU</b> Plug-in hybrid emissions rule set to slip to 2030</li>
-      <li class="eur"><b>UK</b> Benefits ministry confirms cyber attack</li>
-      <li class="ame"><b>USA</b> Air Force: cloud secure after hack report</li>
-      <li class="ame"><b>CRYPTO</b> Trump-backed WLFI token falls about 50%</li>
-      <li class="eur"><b>SWEDEN</b> Saab wins &euro;450m radar order from Ukraine</li>
-      <li class="eur"><b>FRANCE</b> Plan for a strategic rare-earth reserve</li>
+      <li class="oce"><b>NEW ZEALAND</b> Rocket Lab sets launch record<u>SFN</u></li>
+      <li class="mde"><b>IRAN</b> Bootleg alcohol kills more than 20<u>Al Jazeera</u></li>
+      <li class="ame"><b>PERU &middot; ECUADOR</b> El Ni&ntilde;o rains flood cities<u>Al Jazeera</u></li>
+      <li class="eur"><b>EU</b> Plug-in hybrid rule to slip to 2030<u>Investing</u></li>
+      <li class="eur"><b>UK</b> Benefits ministry confirms cyber attack<u>BBC</u></li>
+      <li class="ame"><b>USA</b> Air Force: cloud secure after hack<u>Euronews</u></li>
+      <li class="ame"><b>CRYPTO</b> Trump-backed WLFI token falls 50%<u>Reuters</u></li>
+      <li class="eur"><b>SWEDEN</b> Saab wins &euro;450m radar order<u>Investing</u></li>
+      <li class="eur"><b>FRANCE</b> Plan for a rare-earth reserve<u>Euronews</u></li>
     </ul>
   </div>
   <div>
     <h3>Society &middot; sport &middot; culture</h3>
     <ul>
-      <li class="afr"><b>SOUTH AFRICA</b> State funeral for Mlambo-Ngcuka</li>
-      <li class="eur"><b>PARIS &middot; ROME</b> Marches against violence on women</li>
-      <li class="eur"><b>GREECE</b> 1,100 migrants reach Crete in 2 days; 2 dead</li>
-      <li class="ame"><b>HONDURAS</b> Bus falls into ravine: at least 9 dead</li>
-      <li class="eur"><b>TENNIS</b> Spain beat Britain, reach Davis Cup final</li>
-      <li class="mde"><b>FORMULA 1</b> Russell takes pole for Qatar Grand Prix</li>
-      <li class="oce"><b>RUGBY</b> All Blacks beat England 26&ndash;8</li>
-      <li class="eur"><b>FOOTBALL</b> Brentford win 4&ndash;0 at Man United</li>
-      <li class="eur"><b>FOOTBALL</b> Alav&eacute;s win 2&ndash;1 at Real Madrid</li>
-      <li class="eur"><b>BOXING</b> Kabayel keeps WBC heavyweight title</li>
+      <li class="afr"><b>S. AFRICA</b> State funeral for Mlambo-Ngcuka<u>Gov.za</u></li>
+      <li class="eur"><b>PARIS &middot; ROME</b> Marches against violence on women<u>F24</u></li>
+      <li class="eur"><b>GREECE</b> 1,100 migrants reach Crete; 2 dead<u>AP</u></li>
+      <li class="ame"><b>HONDURAS</b> Bus falls into ravine: at least 9 dead<u>Reuters</u></li>
+      <li class="eur"><b>TENNIS</b> Spain beat Britain, reach Davis Cup final<u>BBC</u></li>
+      <li class="mde"><b>FORMULA 1</b> Russell on pole for Qatar GP<u>F1.com</u></li>
+      <li class="oce"><b>RUGBY</b> All Blacks beat England 26&ndash;8<u>NZ Herald</u></li>
+      <li class="eur"><b>FOOTBALL</b> Brentford win 4&ndash;0 at Man United<u>Sky</u></li>
+      <li class="eur"><b>FOOTBALL</b> Alav&eacute;s win 2&ndash;1 at Real Madrid<u>Guardian</u></li>
+      <li class="eur"><b>BOXING</b> Kabayel keeps WBC heavyweight title<u>BBC</u></li>
     </ul>
   </div>
 </section>
