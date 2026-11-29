@@ -30,6 +30,9 @@
   .legend b { font-weight: 700; color: var(--asi); font-size: 16px; margin-right: 2px; }
   .legend b.t { color: var(--ink); font-size: 13px; letter-spacing: 1.4px; }
 
+  header .map { position: absolute; right: 12px; top: 23px; width: 150px; height: 66px; }
+  header .map circle { fill: var(--c); stroke: var(--paper); stroke-width: 1.3; }
+
   .oce { --c: var(--oce); } .asi { --c: var(--asi); } .eur { --c: var(--eur); }
   .afr { --c: var(--afr); } .ame { --c: var(--ame); } .mde { --c: var(--mde); }
 
@@ -41,6 +44,8 @@
                padding: 2px 8px 1px; text-transform: uppercase; white-space: nowrap; }
   .card .tag i { float: right; font-style: normal; font-size: 11px; letter-spacing: .8px; background: #fffaf0; color: var(--ink);
                  padding: 0 5px; border-radius: 3px; margin-top: 1px; line-height: 14px; }
+  .card .tag .no { display: inline-block; min-width: 15px; height: 15px; line-height: 16px; text-align: center; background: #fffaf0; color: var(--ink);
+                   border-radius: 8px; margin: 0 6px 0 -3px; font-size: 12px; letter-spacing: 0; padding: 0 3px; }
   .card .src { position: absolute; right: 0; top: 20px; background: rgba(255,250,240,.88); color: var(--ink); font-size: 11px; font-style: normal;
                font-stretch: 85%; padding: 1px 6px 0 7px; border-radius: 0 0 0 5px; }
   .card .pin { position: absolute; left: 0; top: 20px; background: var(--ink); color: var(--paper); font-size: 11.5px; font-weight: 700;
@@ -85,45 +90,60 @@
     <span class="key"><span class="oce"><i></i>OCEANIA</span><span class="asi"><i></i>ASIA</span><span class="eur"><i></i>EUROPE</span><span class="afr"><i></i>AFRICA</span><span class="ame"><i></i>AMERICAS</span><span class="mde"><i></i>MIDDLE EAST</span></span>
   </div>
   <h1>Saturday <b>28 November</b> 2026</h1>
+  <svg class="map" viewBox="0 0 168 74">
+    <path d="M2.4 8.7 9.6 4.4 24.0 4.4 42.2 3.3 51.8 10.9 54.7 16.3 45.1 22.9 42.2 28.3 35.0 28.3 34.6 32.6 41.3 37.0 37.4 33.7 30.7 30.5 22.1 20.7 17.3 12.0 4.8 12.0z M43.2 37.0 51.8 37.0 57.6 42.4 64.8 46.2 62.4 54.4 54.7 62.0 49.9 71.8 46.1 68.6 47.5 52.2 43.2 44.6z M77.3 22.3 77.3 19.0 81.1 18.5 79.7 16.3 84.0 13.6 85.4 11.4 84.0 9.2 88.3 5.4 95.0 3.8 110.4 4.9 129.6 0.5 148.8 2.7 167.0 6.5 158.4 9.8 149.8 14.1 144.0 19.6 140.2 21.8 139.7 26.7 133.4 31.6 132.5 37.0 129.6 35.4 128.6 38.1 126.7 33.2 123.8 30.5 120.0 34.8 118.6 38.1 116.2 31.6 113.3 28.8 109.0 28.3 105.6 26.1 104.6 26.1 108.5 29.4 109.4 31.6 102.7 35.4 100.8 31.6 98.4 27.2 98.9 22.9 94.6 22.3 92.2 21.8 88.3 19.6 85.4 18.5 83.0 19.6z M73.4 34.3 73.9 30.5 78.7 23.4 86.4 22.3 86.9 24.5 97.0 25.6 99.4 30.5 102.2 35.9 106.1 36.5 101.3 44.1 100.8 51.1 97.4 57.1 94.6 60.9 90.7 61.5 87.4 51.7 87.8 45.2 85.9 40.3 77.8 39.7 75.4 37.5z M136.3 54.4 140.2 51.7 144.5 49.0 147.4 50.6 149.8 48.4 151.7 52.8 155.0 57.1 153.6 62.6 150.7 63.1 147.8 61.5 144.5 59.9 141.1 60.4 136.8 60.9z M164.2 61.5 167.0 63.1 165.1 65.3 162.2 67.5 163.7 64.8z" fill="#3c4d70"/>
+    <circle class="asi" cx="139.9" cy="28.8" r="3.4"/>
+    <circle class="eur" cx="96.2" cy="15.0" r="3.4"/>
+    <circle class="asi" cx="115.7" cy="23.5" r="3.4"/>
+    <circle class="oce" cx="151.2" cy="63.0" r="3.4"/>
+    <circle class="asi" cx="128.2" cy="31.7" r="3.4"/>
+    <circle class="ame" cx="53.3" cy="70.6" r="3.4"/>
+    <circle class="mde" cx="98.5" cy="25.1" r="3.4"/>
+    <circle class="ame" cx="54.6" cy="61.4" r="3.4"/>
+    <circle class="mde" cx="106.3" cy="23.0" r="3.4"/>
+    <circle class="afr" cx="83.0" cy="22.5" r="3.4"/>
+    <circle class="ame" cx="46.1" cy="20.3" r="3.4"/>
+  </svg>
 </header>
 <div class="legend">
   <b class="t">THE DAY IN NUMBERS</b>
   <span><b>41</b> stories</span><span><b>10 of 22</b> Taiwan councils to DPP</span><span><b>12 years</b> of Labor end in Victoria</span><span><b>18&ndash;3</b> sea court vote</span>
-  <span><b>162</b> drones at Ukraine</span><span><b>2.99M</b> rials per dollar</span>
+  <span><b>110</b> hurt in Kunar blast</span><span><b>2.99M</b> rials per dollar</span>
 </div>
 
 <main>
 
   <!-- 1 Taiwan, the lead -->
   <article class="card asi lead">
-    <div class="tag">Asia &middot; politics &middot; energy<i>Provisional count</i></div>
+    <div class="tag"><b class="no">1</b>Asia &middot; politics &middot; energy<i>Provisional count</i></div>
     <b class="pin">Taipei</b><i class="src">CNA, Guardian</i>
     <svg viewBox="14 0 216 200" preserveAspectRatio="xMidYMid slice">
-      <rect width="240" height="200" fill="#fbe7df"/>
-      <rect y="176" width="240" height="24" fill="#e9c9bb"/>
-      <path d="M86 20c26 4 42 34 37 70-5 40-22 76-43 94-14-18-32-52-32-90 0-36 14-70 38-74z" fill="#15223a"/>
-      <circle cx="90" cy="40" r="8" fill="#f0c66a" stroke="#fffaf0" stroke-width="2.5"/>
-      <path d="M98 40h34" stroke="#15223a" stroke-width="2"/>
-      <text x="136" y="38" font-size="15" font-weight="700" fill="#15223a" font-family="Bahnschrift, Arial">TAIPEI</text>
-      <text x="136" y="54" font-size="13" font-weight="700" fill="#2a5caa" font-family="Bahnschrift, Arial">stays KMT</text>
-      <path d="M150 178c4-24 8-38 8-58h44c0 20 4 34 8 58z" fill="#cfd5dd" stroke="#15223a" stroke-width="2.5"/>
-      <path d="M154 158h52M158 138h44" stroke="#15223a" stroke-width="1.5" opacity=".5"/>
-      <g fill="#fff" stroke="#15223a" stroke-width="1.5"><circle cx="172" cy="108" r="11"/><circle cx="188" cy="96" r="14"/><circle cx="206" cy="82" r="11"/></g>
-      <circle cx="216" cy="150" r="15" fill="#2c7d4d" stroke="#fffaf0" stroke-width="2.5"/>
-      <path d="M208 150l6 7 10-13" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-      <text x="178" y="193" text-anchor="middle" font-size="12.5" font-weight="700" fill="#15223a" font-family="Bahnschrift, Arial" letter-spacing=".5">NUCLEAR: YES</text>
+      <rect width="240" height="200" fill="#cfe3ee"/>
+      <path d="M123 21l21 14-8 23-13 28-10 38-21 33-8 24-13-24-15-9-11-24 5-33 21-28 21-28 21-10z" fill="#fffaf0" stroke="#15223a" stroke-width="3" stroke-linejoin="round"/>
+      <text x="92" y="104" text-anchor="middle" font-size="15" font-weight="700" fill="#b9ae97" font-family="Bahnschrift, Arial" letter-spacing="2" transform="rotate(-62 92 100)">TAIWAN</text>
+      <g stroke="#15223a" stroke-width="1.5">
+        <circle cx="124" cy="36" r="7.5" fill="#2a5caa"/><circle cx="113" cy="48" r="6" fill="#2a5caa"/><circle cx="102" cy="40" r="6" fill="#2a5caa"/>
+        <circle cx="76" cy="78" r="6" fill="#2c7d4d"/><circle cx="60" cy="128" r="6" fill="#2c7d4d"/><circle cx="66" cy="148" r="6" fill="#2c7d4d"/>
+      </g>
+      <path d="M132 36h18" stroke="#15223a" stroke-width="2"/>
+      <text x="153" y="34" font-size="15" font-weight="700" fill="#15223a" font-family="Bahnschrift, Arial">TAIPEI</text>
+      <text x="153" y="50" font-size="13" font-weight="700" fill="#2a5caa" font-family="Bahnschrift, Arial">stays KMT</text>
+      <rect x="136" y="118" width="88" height="68" rx="4" fill="#fffaf0" stroke="#15223a" stroke-width="2"/>
+      <text x="180" y="134" text-anchor="middle" font-size="11.5" font-weight="700" fill="#15223a" font-family="Bahnschrift, Arial" letter-spacing=".5">SIX BIG CITIES</text>
+      <circle cx="150" cy="150" r="6" fill="#2c7d4d" stroke="#15223a" stroke-width="1.5"/><text x="162" y="155" font-size="14" font-weight="700" fill="#2c7d4d" font-family="Bahnschrift, Arial">DPP 3</text>
+      <circle cx="150" cy="171" r="6" fill="#2a5caa" stroke="#15223a" stroke-width="1.5"/><text x="162" y="176" font-size="14" font-weight="700" fill="#2a5caa" font-family="Bahnschrift, Arial">KMT 3</text>
     </svg>
     <div class="txt">
       <h2>Taiwan votes: <em>ruling DPP gains</em>, KMT keeps Taipei</h2>
       <div class="seats"><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="o"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i></div>
-      <p class="key"><b class="d">DPP 10</b> (was 5) &middot; <b class="o">other 1</b> &middot; <b class="k">KMT 11</b></p>
-      <p>22 cities and counties voted. A referendum backs nuclear power, about 7.4m to 4.6m.</p>
+      <p class="key"><b class="d">DPP 10</b> (was 5) &middot; <b class="o">other 1</b> &middot; <b class="k">KMT 11</b> &nbsp;of 22</p>
+      <p>All 22 cities and counties voted. A referendum backs nuclear power, about 7.4m to 4.6m.</p>
     </div>
   </article>
 
   <!-- 4 Ukraine and Russia -->
   <article class="card top eur">
-    <div class="tag">Europe &middot; conflict<i>Claimed</i></div>
+    <div class="tag"><b class="no">2</b>Europe &middot; conflict<i>Both sides say</i></div>
     <b class="pin">Kyiv</b><i class="src">Al Jazeera, Kyiv Ind.</i>
     <svg viewBox="0 0 320 130" preserveAspectRatio="xMidYMid slice">
       <rect width="320" height="130" fill="#1c2c4e"/>
@@ -138,16 +158,15 @@
       <g stroke="#c9d3e6" stroke-width="2.5" fill="none"><path d="M176 108l14-64 14 64M182 80h16M176 56h28M166 68h48"/><path d="M256 108l12-54 12 54M261 84h14M256 64h24M248 74h40"/></g>
       <path d="M112 62q32 14 54 6M214 68q22 12 34 6M288 74q16 8 32 0" stroke="#c9d3e6" stroke-width="1.5" fill="none"/>
       <g fill="#e9eef5"><path d="M132 26l22 6-22 6 5-6z"/><path d="M226 20l-22 6 22 6-5-6z"/><path d="M286 44l-20 5 20 5-4-5z"/></g>
-      <text x="140" y="58" text-anchor="middle" font-size="13" font-weight="700" fill="#f6cf4a" font-family="Bahnschrift, Arial" letter-spacing=".8">162 DRONES</text>
       <path d="M96 30h30M232 26h40M292 49h24" stroke="#e9eef5" stroke-width="1.5" stroke-dasharray="4 4"/>
     </svg>
     <h2>Russia, Ukraine strike <em>energy sites</em></h2>
-    <p>Kyiv counts 162 drones and 10 dead in a day; Moscow claims 1,246 downed</p>
+    <p>10 killed in Ukraine in a day; Kyiv power plant and a Rostov refinery hit</p>
   </article>
 
   <!-- 3 Kunar -->
   <article class="card top asi">
-    <div class="tag">Asia &middot; disaster<i>Provisional</i></div>
+    <div class="tag"><b class="no">3</b>Asia &middot; disaster<i>Provisional</i></div>
     <b class="pin">Asadabad</b><i class="src">AP, BBC</i>
     <svg viewBox="0 0 320 130" preserveAspectRatio="xMidYMid slice">
       <rect width="320" height="130" fill="#f3e2cb"/>
@@ -170,7 +189,7 @@
 
   <!-- 1 Victoria -->
   <article class="card oce">
-    <div class="tag">Oceania &middot; politics<i>Confirmed</i></div>
+    <div class="tag"><b class="no">4</b>Oceania &middot; politics<i>Confirmed</i></div>
     <b class="pin">Melbourne</b><i class="src">ABC, Guardian</i>
     <svg viewBox="0 0 320 130" preserveAspectRatio="xMidYMid slice">
       <rect width="320" height="130" fill="#d6eee9"/>
@@ -197,7 +216,7 @@
 
   <!-- 12 Myanmar -->
   <article class="card asi">
-    <div class="tag">Asia &middot; conflict<i>Provisional</i></div>
+    <div class="tag"><b class="no">5</b>Asia &middot; conflict<i>Provisional</i></div>
     <b class="pin">Moe Bye</b><i class="src">AFP, Al Jazeera</i>
     <svg viewBox="0 0 320 130" preserveAspectRatio="xMidYMid slice">
       <rect width="320" height="130" fill="#fbe6da"/>
@@ -222,7 +241,7 @@
 
   <!-- 6 Falklands ruling -->
   <article class="card ame">
-    <div class="tag">Americas &middot; law &middot; energy<i>Confirmed</i></div>
+    <div class="tag"><b class="no">6</b>Americas &middot; law<i>Confirmed</i></div>
     <b class="pin">South Atlantic</b><i class="src">ITLOS, AFP</i>
     <svg viewBox="0 0 320 130" preserveAspectRatio="xMidYMid slice">
       <rect width="320" height="130" fill="#dcebf1"/>
@@ -243,7 +262,7 @@
 
   <!-- 10 Israel -->
   <article class="card mde">
-    <div class="tag">Mid East &middot; politics<i>Confirmed</i></div>
+    <div class="tag"><b class="no">7</b>Mid East &middot; politics<i>Confirmed</i></div>
     <b class="pin">Jerusalem</b><i class="src">Times of Israel, NYT</i>
     <svg viewBox="0 0 320 130" preserveAspectRatio="xMidYMid slice">
       <rect width="320" height="130" fill="#eee4f2"/>
@@ -269,7 +288,7 @@
 
   <!-- 7 Copa Libertadores -->
   <article class="card ame">
-    <div class="tag">Americas &middot; sport<i>Confirmed</i></div>
+    <div class="tag"><b class="no">8</b>Americas &middot; sport<i>Confirmed</i></div>
     <b class="pin">Montevideo</b><i class="src">AP, ESPN</i>
     <svg viewBox="0 0 320 130" preserveAspectRatio="xMidYMid slice">
       <rect width="320" height="130" fill="#dcefdf"/>
@@ -292,7 +311,7 @@
 
   <!-- 8 Iran rial -->
   <article class="card mde">
-    <div class="tag">Mid East &middot; economy<i>Confirmed</i></div>
+    <div class="tag"><b class="no">9</b>Mid East &middot; economy<i>Confirmed</i></div>
     <b class="pin">Tehran</b><i class="src">Arab News, Reuters</i>
     <svg viewBox="0 0 320 130" preserveAspectRatio="xMidYMid slice">
       <rect width="320" height="130" fill="#f0e5f3"/>
@@ -312,7 +331,7 @@
 
   <!-- 9 Algeria -->
   <article class="card afr">
-    <div class="tag">Africa &middot; politics<i>Provisional</i></div>
+    <div class="tag"><b class="no">10</b>Africa &middot; politics<i>Provisional</i></div>
     <b class="pin">Algiers</b><i class="src">APS</i>
     <svg viewBox="0 0 320 130" preserveAspectRatio="xMidYMid slice">
       <rect width="320" height="130" fill="#faeed2"/>
@@ -337,7 +356,7 @@
 
   <!-- 11 New York parade -->
   <article class="card ame">
-    <div class="tag">Americas &middot; culture<i>Confirmed</i></div>
+    <div class="tag"><b class="no">11</b>Americas &middot; culture<i>Confirmed</i></div>
     <b class="pin">New York</b><i class="src">AP, Guardian</i>
     <svg viewBox="0 0 320 130" preserveAspectRatio="xMidYMid slice">
       <rect width="320" height="130" fill="#dcecfb"/>
